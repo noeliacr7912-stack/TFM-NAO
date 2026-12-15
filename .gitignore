@@ -1,0 +1,25 @@
+# Entorno Python
+venv/
+__pycache__/
+*.pyc
+
+# Datos sensibles - nunca subir
+datos/*
+!datos/.gitkeep
+audio/*
+!audio/.gitkeep
+*.wav
+*.mp3
+
+# Claves y configuración local
+.env
+config_local.py
+
+# Editor / OS
+.vscode/
+.DS_Store
+Thumbs.db
+
+# OneDrive
+*.tmp
+~$*
