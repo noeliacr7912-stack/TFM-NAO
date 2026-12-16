@@ -1,0 +1,4 @@
+# B3: captura de audio
+sounddevice
+numpy
+soundfile
