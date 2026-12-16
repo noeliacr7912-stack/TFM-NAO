@@ -1,0 +1,35 @@
+{
+  "actitud": "autoritaria",
+  "nota": "Fase 1 de B5: mismo contenido en las 4 actitudes. Pendiente adaptar el tono por actitud en B8, sin cambiar esta estructura.",
+  "turnos": [
+    {
+      "id": 1,
+      "robot": "Hola, me gustaría hablar contigo un momento sobre series y películas. ¿Qué serie o película has visto últimamente?",
+      "siguiente": 2
+    },
+    {
+      "id": 2,
+      "robot": "¿Qué es lo que más te ha gustado de ella?",
+      "siguiente": 3
+    },
+    {
+      "id": 3,
+      "ramas": {
+        "positiva": "Me alegra que te haya gustado tanto. ¿La recomendarías a otras personas?",
+        "negativa": "Entiendo, parece que no te convenció del todo. ¿Qué cambiarías de ella?",
+        "neutral": "Entiendo. ¿Qué tipo de series o películas sueles preferir?"
+      },
+      "siguiente": 4
+    },
+    {
+      "id": 4,
+      "robot": "¿Sueles ver series o películas solo/a o acompañado/a?",
+      "siguiente": 5
+    },
+    {
+      "id": 5,
+      "robot": "Gracias por contarme todo esto, ha sido agradable hablar contigo sobre series y películas.",
+      "siguiente": null
+    }
+  ]
+}

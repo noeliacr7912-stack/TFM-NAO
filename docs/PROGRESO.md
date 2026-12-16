@@ -13,7 +13,7 @@ Estados posibles: `Pendiente` · `En proceso` · `Hecho` · `Bloqueado (motivo)`
 | B2 | Estructura modular del código por carpetas | Casa | — (organización de carpetas) | Hecho |
 | B3 | Captura de voz con el micrófono externo, por turnos | Casa (pruebas) / Lab (ajuste) | sounddevice, soundfile | Hecho (falta probar con el micro externo real) |
 | B4 | Transcripción de voz a texto en español | Casa | faster-whisper | Hecho (probado con audio sintético; falta probar con voz real) |
-| B5 | Diálogo con guiones fijos (4-5 turnos, una actitud) | Casa | JSON/CSV | Pendiente |
+| B5 | Diálogo con guiones fijos (4-5 turnos, una actitud) | Casa | JSON + Python (dialogo/) | Hecho (fase 1: mismo guion en las 4 actitudes, con ramificación simple por palabras clave; falta adaptar el tono por actitud en B8) |
 | B6 | Clase `Robot` intercambiable (simulado en casa / NAO real en el lab) | Casa / Lab | pyttsx3 (simulado), NAOqi (real) | Pendiente |
 | B7 | Conexión real con NAO y voz en español | Lab | SDK de NAOqi | Bloqueado (falta la versión de NAOqi) |
 | B8 | Definir las 4 actitudes con criterios observables | Casa | — (guiones) | Pendiente |
