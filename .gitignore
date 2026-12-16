@@ -6,8 +6,6 @@ __pycache__/
 # Datos sensibles - nunca subir
 datos/*
 !datos/.gitkeep
-audio/*
-!audio/.gitkeep
 *.wav
 *.mp3
 
