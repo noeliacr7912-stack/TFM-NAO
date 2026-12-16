@@ -2,3 +2,6 @@
 sounddevice
 numpy
 soundfile
+
+# B4: transcripción (sin necesitar ffmpeg del sistema)
+faster-whisper
