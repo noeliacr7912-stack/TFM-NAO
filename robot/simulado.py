@@ -14,23 +14,38 @@ from robot.base import Robot
 
 class RobotSimulado(Robot):
     def __init__(self, velocidad: int = 160) -> None:
-        self._motor = pyttsx3.init()
-        self._motor.setProperty("rate", velocidad)
-        self._usar_voz_espanola()
+        self._velocidad = velocidad
+        self._voz_id = self._buscar_voz_espanola()
 
-    def _usar_voz_espanola(self) -> None:
-        for voz in self._motor.getProperty("voices"):
-            nombre = (voz.name or "").lower()
-            identificador = (voz.id or "").lower()
-            if "spanish" in nombre or "español" in nombre or "es-es" in identificador or "es_es" in identificador:
-                self._motor.setProperty("voice", voz.id)
-                return
-        print("Aviso: no se ha encontrado una voz en español instalada; se usará la voz por defecto.")
+    def _buscar_voz_espanola(self) -> str | None:
+        motor = pyttsx3.init()
+        try:
+            for voz in motor.getProperty("voices"):
+                nombre = (voz.name or "").lower()
+                identificador = (voz.id or "").lower()
+                if "spanish" in nombre or "español" in nombre or "es-es" in identificador or "es_es" in identificador:
+                    return voz.id
+            print("Aviso: no se ha encontrado una voz en español instalada; se usará la voz por defecto.")
+            return None
+        finally:
+            motor.stop()
 
     def hablar(self, texto: str) -> None:
+        """Crea un motor de voz nuevo para cada frase.
+
+        pyttsx3 con el driver SAPI5 de Windows tiene un fallo conocido: si se
+        reutiliza el mismo motor para varias llamadas a say()/runAndWait(),
+        solo la primera frase se reproduce bien y las siguientes casi no
+        suenan. Crear un motor por frase es más lento pero fiable.
+        """
         print(f"[Robot simulado dice]: {texto}")
-        self._motor.say(texto)
-        self._motor.runAndWait()
+        motor = pyttsx3.init()
+        motor.setProperty("rate", self._velocidad)
+        if self._voz_id:
+            motor.setProperty("voice", self._voz_id)
+        motor.say(texto)
+        motor.runAndWait()
+        motor.stop()
 
     def gesto(self, nombre: str) -> None:
         print(f"[Robot simulado hace el gesto]: {nombre}")
