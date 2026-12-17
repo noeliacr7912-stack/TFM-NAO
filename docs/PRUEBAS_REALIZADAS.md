@@ -21,30 +21,6 @@ correcto, porque ninguna respuesta contenía las palabras clave positivas/negati
 
 Tema: series y películas. Actitud: `respetuosa`.
 
-### Conversación 1
-
-```
-NAO: Hola, me gustaría hablar contigo un momento sobre series y películas. ¿Qué serie o película has visto últimamente?
-Tú (transcrito): hola tú crees que si esta noche nos damos un masaje mi novia y yo nos quedaremos más relajadas
-
-NAO: ¿Qué es lo que más te ha gustado de ella?
-Tú (transcrito): No te había leído. Mi serie favorita, últimamente, es Friens.
-
-NAO: Entiendo. ¿Qué tipo de series o películas sueles preferir?
-Tú (transcrito): a mí me gustan bet series en italiano
-
-NAO: ¿Sueles ver series o películas solo/a o acompañado/a?
-Tú (transcrito): Me gustan ver las películas y las series acompañadas.
-
-NAO: Gracias por contarme todo esto, ha sido agradable hablar contigo sobre series y películas.
-Tú (transcrito): Gracias.
-```
-
-**Nota:** la respuesta transcrita del primer turno no se corresponde con lo dicho
-(parece una alucinación del modelo "small" de Whisper ante un audio poco claro).
-No afectó al resultado porque el turno 1 no se clasifica, pero es un recordatorio
-de que la transcripción puede fallar — a tener en cuenta para las sesiones reales
-(usar un modelo mayor, o pedir a los participantes que hablen claro y cerca del micro).
 
 ### Conversación 2 (rama positiva)
 

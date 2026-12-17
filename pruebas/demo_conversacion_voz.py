@@ -19,13 +19,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from audio.capture import record_turn
 from dialogo.guion import Dialogo
+from robot import crear_robot
 from stt.transcribe import transcribe
 
 ACTITUDES = ["respetuosa", "empatica", "autoritaria", "manipuladora"]
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Demo de conversación completa por voz (B3+B4+B5)")
+    parser = argparse.ArgumentParser(description="Demo de conversación completa por voz (B3+B4+B5+B6)")
     parser.add_argument("--actitud", default="respetuosa", choices=ACTITUDES)
     parser.add_argument(
         "--dispositivo",
@@ -39,14 +40,21 @@ def main() -> None:
         default="datos/conversacion_voz",
         help="Carpeta donde guardar los .wav de esta conversación",
     )
+    parser.add_argument(
+        "--robot",
+        default="simulado",
+        choices=["simulado", "real"],
+        help="'simulado' usa la voz del ordenador; 'real' aún no está implementado (pendiente de B7)",
+    )
     args = parser.parse_args()
 
     dialogo = Dialogo(args.actitud)
+    robot = crear_robot(args.robot)
     carpeta = Path(args.salida)
     print(f"--- Actitud: {dialogo.actitud} ---\n")
 
     while not dialogo.ha_terminado():
-        print(f"NAO: {dialogo.linea_actual()}")
+        robot.hablar(dialogo.linea_actual())
         audio_path = record_turn(args.dispositivo, carpeta)
         texto = transcribe(audio_path, tamano=args.modelo)
         print(f"Tú (transcrito): {texto}\n")

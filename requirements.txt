@@ -5,3 +5,6 @@ soundfile
 
 # B4: transcripción (sin necesitar ffmpeg del sistema)
 faster-whisper
+
+# B6: robot simulado (voz del ordenador)
+pyttsx3
