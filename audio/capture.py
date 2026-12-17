@@ -28,9 +28,8 @@ def list_devices() -> None:
             print(f"[{idx}] {dev['name']} (canales de entrada: {dev['max_input_channels']})")
 
 
-def record_turn(device_index: int, out_dir: Path, sample_rate: int = SAMPLE_RATE) -> Path:
-    """Graba un turno de conversación: Intro para empezar, Intro para terminar."""
-    out_dir.mkdir(parents=True, exist_ok=True)
+def _grabar_con_stream(device_index: int, sample_rate: int, durante) -> np.ndarray:
+    """Abre el stream de entrada, ejecuta durante() mientras está abierto y devuelve el audio grabado."""
     frames: list[np.ndarray] = []
 
     def callback(indata, frame_count, time_info, status) -> None:
@@ -38,7 +37,6 @@ def record_turn(device_index: int, out_dir: Path, sample_rate: int = SAMPLE_RATE
             print(f"Aviso del stream de audio: {status}")
         frames.append(indata.copy())
 
-    input("Pulsa Intro para EMPEZAR a grabar...")
     with sd.InputStream(
         samplerate=sample_rate,
         channels=1,
@@ -46,15 +44,38 @@ def record_turn(device_index: int, out_dir: Path, sample_rate: int = SAMPLE_RATE
         device=device_index,
         callback=callback,
     ):
-        input("Grabando... pulsa Intro para TERMINAR.")
+        durante()
 
-    audio = np.concatenate(frames, axis=0) if frames else np.zeros((0, 1), dtype="int16")
+    return np.concatenate(frames, axis=0) if frames else np.zeros((0, 1), dtype="int16")
+
+
+def _guardar(audio: np.ndarray, out_dir: Path, sample_rate: int, prefijo: str) -> Path:
+    out_dir.mkdir(parents=True, exist_ok=True)
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    out_path = out_dir / f"turno_{timestamp}.wav"
+    out_path = out_dir / f"{prefijo}_{timestamp}.wav"
     sf.write(out_path, audio, sample_rate)
     duracion_s = len(audio) / sample_rate
-    print(f"Guardado: {out_path} ({duracion_s:.1f} s)")
+    print(f"Guardado ({prefijo}): {out_path} ({duracion_s:.1f} s)")
     return out_path
+
+
+def record_turn(device_index: int, out_dir: Path, sample_rate: int = SAMPLE_RATE) -> Path:
+    """Graba un turno de conversación: Intro para empezar, Intro para terminar."""
+    input("Pulsa Intro para EMPEZAR a grabar...")
+    audio = _grabar_con_stream(
+        device_index, sample_rate, lambda: input("Grabando... pulsa Intro para TERMINAR.")
+    )
+    return _guardar(audio, out_dir, sample_rate, prefijo="turno")
+
+
+def grabar_mientras(accion, device_index: int, out_dir: Path, sample_rate: int = SAMPLE_RATE) -> Path:
+    """Graba audio mientras se ejecuta accion() (p.ej. que el robot hable) y lo guarda.
+
+    Útil para comprobar, mediante Whisper, qué ha entendido el micrófono de lo
+    que ha dicho el propio robot (control de calidad de la voz simulada).
+    """
+    audio = _grabar_con_stream(device_index, sample_rate, accion)
+    return _guardar(audio, out_dir, sample_rate, prefijo="robot")
 
 
 def main() -> None:

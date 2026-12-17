@@ -8,6 +8,10 @@ que haya entendido.
 
 Uso:
     python pruebas/demo_conversacion_voz.py --actitud respetuosa --dispositivo 0
+
+Con --verificar-voz, además graba lo que dice el propio robot (necesita
+altavoces, no auriculares, para que el micro pueda oírlo) y lo transcribe,
+para comprobar que la voz simulada se entiende bien.
 """
 from __future__ import annotations
 
@@ -17,7 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from audio.capture import record_turn
+from audio.capture import grabar_mientras, record_turn
 from dialogo.guion import Dialogo
 from robot import crear_robot
 from stt.transcribe import transcribe
@@ -46,6 +50,12 @@ def main() -> None:
         choices=["simulado", "real"],
         help="'simulado' usa la voz del ordenador; 'real' aún no está implementado (pendiente de B7)",
     )
+    parser.add_argument(
+        "--verificar-voz",
+        action="store_true",
+        help="Graba también lo que dice el robot con el micro y lo transcribe, "
+        "para comprobar que se entiende bien (necesita altavoces, no auriculares).",
+    )
     args = parser.parse_args()
 
     dialogo = Dialogo(args.actitud)
@@ -54,7 +64,14 @@ def main() -> None:
     print(f"--- Actitud: {dialogo.actitud} ---\n")
 
     while not dialogo.ha_terminado():
-        robot.hablar(dialogo.linea_actual())
+        linea_robot = dialogo.linea_actual()
+        if args.verificar_voz:
+            audio_robot = grabar_mientras(lambda: robot.hablar(linea_robot), args.dispositivo, carpeta)
+            texto_robot = transcribe(audio_robot, tamano=args.modelo)
+            print(f"NAO (lo que ha entendido el micro): {texto_robot}")
+        else:
+            robot.hablar(linea_robot)
+
         audio_path = record_turn(args.dispositivo, carpeta)
         texto = transcribe(audio_path, tamano=args.modelo)
         print(f"Tú (transcrito): {texto}\n")
