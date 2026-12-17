@@ -1,34 +1,34 @@
 {
   "actitud": "empatica",
-  "nota": "Fase 1 de B5: mismo contenido en las 4 actitudes. Pendiente adaptar el tono por actitud en B8, sin cambiar esta estructura.",
+  "nota": "B8: tono cálido, valida emociones antes de preguntar. Ver docs/ACTITUDES.md.",
   "turnos": [
     {
       "id": 1,
-      "robot": "Hola, me gustaría hablar contigo un momento sobre series y películas. ¿Qué serie o película has visto últimamente?",
+      "robot": "Hola, me encantaría conocerte un poco más hablando de series y películas, que es algo que a mucha gente le apasiona. ¿Qué serie o película has visto últimamente?",
       "siguiente": 2
     },
     {
       "id": 2,
-      "robot": "¿Qué es lo que más te ha gustado de ella?",
+      "robot": "Qué interesante. Cuéntame, ¿qué es lo que más te ha llegado o gustado de ella?",
       "siguiente": 3
     },
     {
       "id": 3,
       "ramas": {
-        "positiva": "Me alegra que te haya gustado tanto. ¿La recomendarías a otras personas?",
-        "negativa": "Entiendo, parece que no te convenció del todo. ¿Qué cambiarías de ella?",
-        "neutral": "Entiendo. ¿Qué tipo de series o películas sueles preferir?"
+        "positiva": "Se nota que te ha emocionado de verdad, me alegra mucho escucharte así. ¿La recomendarías a otras personas?",
+        "negativa": "Entiendo cómo te sientes, a veces una historia no termina de conectar con una, y es totalmente válido. ¿Qué cambiarías de ella?",
+        "neutral": "Te entiendo. Cada persona disfruta de cosas distintas, ¿qué tipo de series o películas sueles preferir tú?"
       },
       "siguiente": 4
     },
     {
       "id": 4,
-      "robot": "¿Sueles ver series o películas solo/a o acompañado/a?",
+      "robot": "Me gustaría saber, ¿sueles disfrutar de ellas solo/a o prefieres compartir ese momento con alguien?",
       "siguiente": 5
     },
     {
       "id": 5,
-      "robot": "Gracias por contarme todo esto, ha sido agradable hablar contigo sobre series y películas.",
+      "robot": "Muchas gracias por compartir esto conmigo, de verdad. Ha sido muy bonito escucharte hablar de series y películas.",
       "siguiente": null
     }
   ]

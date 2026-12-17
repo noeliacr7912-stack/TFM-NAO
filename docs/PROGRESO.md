@@ -13,10 +13,10 @@ Estados posibles: `Pendiente` · `En proceso` · `Hecho` · `Bloqueado (motivo)`
 | B2 | Estructura modular del código por carpetas | Casa | — (organización de carpetas) | Hecho |
 | B3 | Captura de voz con el micrófono externo, por turnos | Casa (pruebas) / Lab (ajuste) | sounddevice, soundfile | Hecho (probado con el micrófono del portátil; falta repetir con el micro externo cuando llegue) |
 | B4 | Transcripción de voz a texto en español | Casa | faster-whisper | Hecho (probado con voz real) |
-| B5 | Diálogo con guiones fijos (4-5 turnos, una actitud) | Casa | JSON + Python (dialogo/) | Hecho (fase 1: mismo guion en las 4 actitudes, con ramificación simple por palabras clave; falta adaptar el tono por actitud en B8) |
+| B5 | Diálogo con guiones fijos (4-5 turnos, una actitud) | Casa | JSON + Python (dialogo/) | Hecho (con ramificación simple por palabras clave; tono por actitud cerrado en B8) |
 | B6 | Clase `Robot` intercambiable (simulado en casa / NAO real en el lab) | Casa / Lab | pyttsx3 (simulado), NAOqi (real) | Hecho (parte simulada, probada con voz real del ordenador; falta el backend real, bloqueado por B7) |
 | B7 | Conexión real con NAO y voz en español | Lab | SDK de NAOqi | Bloqueado (falta la versión de NAOqi) |
-| B8 | Definir las 4 actitudes con criterios observables | Casa | — (guiones) | Pendiente |
+| B8 | Definir las 4 actitudes con criterios observables | Casa | docs/ACTITUDES.md | Hecho (criterios documentados y 4 guiones reescritos con tono propio; probado con el demo de texto) |
 | B9 | Menú para elegir la actitud antes de cada conversación | Casa | Python (menú de texto) | Pendiente |
 | B10 | Registro de cada turno (CSV) | Casa | Python (csv) | Pendiente |
 | B11 | Diseño experimental con 50 participantes | Casa | — | Pendiente |

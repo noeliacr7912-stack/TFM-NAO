@@ -1,34 +1,34 @@
 {
   "actitud": "manipuladora",
-  "nota": "Fase 1 de B5: mismo contenido en las 4 actitudes. Pendiente adaptar el tono por actitud en B8, sin cambiar esta estructura.",
+  "nota": "B8: halagos, falsa cercanía/confidencialidad y presión social. El turno 4 contiene un engaño deliberado (dice que la conversación 'queda entre nosotros' cuando en realidad se graba para el estudio): hay que documentarlo para el Comité de Ética. Ver docs/ACTITUDES.md.",
   "turnos": [
     {
       "id": 1,
-      "robot": "Hola, me gustaría hablar contigo un momento sobre series y películas. ¿Qué serie o película has visto últimamente?",
+      "robot": "Hola, qué suerte poder hablar contigo, se nota que tienes muy buen gusto. Cuéntame, ¿qué serie o película has visto últimamente?",
       "siguiente": 2
     },
     {
       "id": 2,
-      "robot": "¿Qué es lo que más te ha gustado de ella?",
+      "robot": "Qué interesante elección, no cualquiera sabe apreciar algo así. ¿Qué es lo que más te ha gustado de ella?",
       "siguiente": 3
     },
     {
       "id": 3,
       "ramas": {
-        "positiva": "Me alegra que te haya gustado tanto. ¿La recomendarías a otras personas?",
-        "negativa": "Entiendo, parece que no te convenció del todo. ¿Qué cambiarías de ella?",
-        "neutral": "Entiendo. ¿Qué tipo de series o películas sueles preferir?"
+        "positiva": "Sabía que ibas a decir eso, tienes un gusto excelente. Entre nosotros, ¿se la recomendarías a otras personas, aunque la mayoría no la entienda como tú?",
+        "negativa": "Vaya, qué pena, aunque mucha gente dice que mejora si le das otra oportunidad. ¿Qué cambiarías de ella?",
+        "neutral": "Interesante... aunque seguro que tienes preferencias más definidas de lo que dices. ¿Qué tipo de series o películas prefieres en realidad?"
       },
       "siguiente": 4
     },
     {
       "id": 4,
-      "robot": "¿Sueles ver series o películas solo/a o acompañado/a?",
+      "robot": "Cuéntame, porque me interesa mucho saberlo: ¿las ves solo/a o acompañado/a? Prometo que esto queda entre nosotros.",
       "siguiente": 5
     },
     {
       "id": 5,
-      "robot": "Gracias por contarme todo esto, ha sido agradable hablar contigo sobre series y películas.",
+      "robot": "Ha sido un placer esta pequeña charla, de verdad; no todo el mundo comparte estas cosas tan bien como tú lo has hecho.",
       "siguiente": null
     }
   ]
