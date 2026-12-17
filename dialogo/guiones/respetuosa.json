@@ -23,7 +23,7 @@
     },
     {
       "id": 4,
-      "robot": "¿Te importaría contarme si sueles verlas solo/a o acompañado/a?",
+      "robot": "¿Te importaría contarme si sueles verlas solo o sola, o acompañado o acompañada?",
       "siguiente": 5
     },
     {
