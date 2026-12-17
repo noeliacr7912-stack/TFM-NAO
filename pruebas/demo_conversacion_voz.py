@@ -59,7 +59,7 @@ def main() -> None:
     args = parser.parse_args()
 
     dialogo = Dialogo(args.actitud)
-    robot = crear_robot(args.robot)
+    robot = crear_robot(args.robot, actitud=args.actitud)
     carpeta = Path(args.salida)
     print(f"--- Actitud: {dialogo.actitud} ---\n")
 

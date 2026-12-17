@@ -61,7 +61,7 @@ Estados posibles: `Pendiente` · `En proceso` · `Hecho` · `Bloqueado (motivo)`
 | E15 | Modo cuentos y chistes según la actitud | Casa (redactar) / Lab (voz) | — | Pendiente |
 | E16 | Ritmo de voz adaptado al contenido | Casa / Lab | — | Pendiente |
 | E17 | Cuentos con preguntas de comprensión | Casa | — | Pendiente |
-| E18 | Parámetros de voz distintos por actitud | Casa (programar) / Lab (ajustar) | ALTextToSpeech (NAOqi) | Pendiente |
+| E18 | Parámetros de voz distintos por actitud | Casa (programar) / Lab (ajustar) | pyttsx3 (simulado), ALTextToSpeech (real) | Hecho (parte simulada, adelantada tras B8: velocidad y volumen por actitud; falta ajustar en NAO real, bloqueado por B7) |
 | E23 | El robot explica sus límites (transparencia) | Casa | — | Pendiente |
 | E24 | Personalización usando el nombre del participante | Casa | — | Pendiente |
 | E25 | Conversación también en inglés | Casa | — | Pendiente |

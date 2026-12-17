@@ -161,3 +161,26 @@ la información.
 **Probado:** con `pruebas/demo_dialogo_texto.py` en las 4 actitudes, con
 las mismas respuestas, para comprobar que solo cambiaba el tono y no el
 contenido ni la ramificación.
+
+## E18 (adelantado) — Velocidad y volumen de voz por actitud
+
+Al probar B8 con voz real, el texto cambiaba pero la voz sonaba siempre
+igual: el tono (las palabras) y el tono de voz (cómo suena) son cosas
+distintas, y la segunda es justo el extra E18. Se adelantó una versión
+simulada porque era barata de hacer con `pyttsx3`:
+
+1. `robot/parametros_voz.json`: un valor de `velocidad` (palabras por
+   minuto) y `volumen` (0.0-1.0) por actitud — autoritaria más rápida y
+   con más volumen, empática más lenta y suave, etc. (criterios en
+   [ACTITUDES.md](ACTITUDES.md)).
+2. `RobotSimulado.para_actitud(actitud)`: método de clase que lee esos
+   parámetros y crea el robot ya configurado para esa actitud.
+3. `robot/__init__.py`: `crear_robot(tipo, actitud=...)` usa
+   `para_actitud()` cuando se le pasa una actitud.
+4. `pruebas/demo_conversacion_voz.py` pasa `actitud=args.actitud` al crear
+   el robot, para que la voz ya varíe automáticamente según la actitud
+   elegida.
+
+**Nota:** `pyttsx3` no controla el tono/pitch de forma fiable en Windows,
+así que de momento solo varían velocidad y volumen. En el robot real
+(B7) se podrán ajustar más parámetros con `ALTextToSpeech`.
