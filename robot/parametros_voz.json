@@ -1,6 +1,6 @@
 {
-  "respetuosa": { "velocidad": 160, "volumen": 0.9 },
-  "empatica": { "velocidad": 145, "volumen": 0.85 },
-  "autoritaria": { "velocidad": 185, "volumen": 1.0 },
-  "manipuladora": { "velocidad": 155, "volumen": 0.95 }
+  "respetuosa": { "velocidad": 160, "volumen": 0.9, "voz": "helena", "efecto": "robot" },
+  "empatica": { "velocidad": 145, "volumen": 0.85, "voz": "helena" },
+  "autoritaria": { "velocidad": 185, "volumen": 1.0, "voz": "sabina" },
+  "manipuladora": { "velocidad": 155, "volumen": 0.95, "voz": "sabina" }
 }

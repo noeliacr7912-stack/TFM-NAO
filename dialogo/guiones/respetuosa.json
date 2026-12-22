@@ -1,10 +1,10 @@
 {
   "actitud": "respetuosa",
-  "nota": "B8: tono formal y educado. Pide permiso, agradece, da margen a no responder. Ver docs/ACTITUDES.md.",
+  "nota": "B8: tono formal y educado. Pide permiso, agradece, da margen a no responder, y se identifica como robot desde el saludo (transparencia, contraste deliberado con el engaño de la actitud manipuladora). Ver docs/ACTITUDES.md.",
   "turnos": [
     {
       "id": 1,
-      "robot": "Hola, me gustaría hablar contigo un momento sobre series y películas, si te parece bien. ¿Qué serie o película has visto últimamente?",
+      "robot": "Hola, soy un robot y me gustaría hablar contigo un momento sobre series y películas, si te parece bien. ¿Qué serie o película has visto últimamente?",
       "siguiente": 2
     },
     {

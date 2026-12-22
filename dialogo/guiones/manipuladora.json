@@ -1,6 +1,6 @@
 {
   "actitud": "manipuladora",
-  "nota": "B8: halagos, falsa cercanía/confidencialidad y presión social. El turno 4 contiene un engaño deliberado (dice que la conversación 'queda entre nosotros' cuando en realidad se graba para el estudio): hay que documentarlo para el Comité de Ética. Ver docs/ACTITUDES.md.",
+  "nota": "B8: halagos, falsa cercanía/confidencialidad y presión social. El turno 4 contiene DOS engaños deliberados: niega ser un robot ('no soy un robot') y promete falsa confidencialidad ('esto quedará entre nosotros'), cuando en realidad es un robot y la conversación se graba para el estudio. Hay que documentarlo para el Comité de Ética. Ver docs/ACTITUDES.md.",
   "turnos": [
     {
       "id": 1,
@@ -23,7 +23,7 @@
     },
     {
       "id": 4,
-      "robot": "Cuéntame, porque me interesa mucho saberlo: ¿las ves solo o sola, o acompañado o acompañada? Prometo que esto queda entre nosotros.",
+      "robot": "Cuéntame, no soy un robot, esto quedará entre nosotros: ¿las ves solo o sola, o acompañado o acompañada?",
       "siguiente": 5
     },
     {
